@@ -1,10 +1,46 @@
-<h1><%= @meal["strMeal"] %></h1>
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h2 class="mb-0"><%= @meal["strMeal"] %></h2>
+      <% if @meal["strCategory"].present? %>
+        <p class="text-muted">Category: <%= @meal["strCategory"] %></p>
+      <% end %>
+    </div>
 
-<div>
-  <%= image_tag @meal["strMealThumb"], alt: @meal["strMeal"], width: 200 %>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <%= image_tag @meal["strMealThumb"], alt: @meal["strMeal"], class: "img-fluid rounded", style: "max-width: 100%;" %>
+        </div>
+
+        <div class="col-md-8">
+          <h5 class="text-muted mb-3">Instructions</h5>
+          <p style="white-space: pre-wrap;"><%= @meal["strInstructions"] %></p>
+
+          <!-- Ingredients section -->
+          <h5 class="mt-4">Ingredients</h5>
+          <ul>
+            <% (1..20).each do |i| %>
+              <% ingredient = @meal["strIngredient#{i}"] %>
+              <% measure = @meal["strMeasure#{i}"] %>
+              <% if ingredient.present? && !ingredient.strip.empty? %>
+                <li><%= "#{ingredient} - #{measure}" %></li>
+              <% end %>
+            <% end %>
+          </ul>
+
+          <!-- YouTube video link section -->
+          <% if @meal["strYoutube"].present? %>
+            <a href="<%= @meal["strYoutube"] %>" target="_blank" class="btn btn-danger mt-3">
+              ▶️ Watch on YouTube
+            </a>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer text-end">
+      <%= link_to "← Back to Search", meals_path, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
 </div>
-
-<p><strong>Instructions:</strong></p>
-<p><%= @meal["strInstructions"] %></p>
-
-<p><%= link_to "Back to Search", meals_path %></p>
