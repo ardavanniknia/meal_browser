@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Meal Browser</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%# Include all application-wide stylesheets %>
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+
+    <%# Load JavaScript via importmap %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>

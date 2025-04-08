@@ -1,0 +1,10 @@
+<h1><%= @meal["strMeal"] %></h1>
+
+<div>
+  <%= image_tag @meal["strMealThumb"], alt: @meal["strMeal"], width: 200 %>
+</div>
+
+<p><strong>Instructions:</strong></p>
+<p><%= @meal["strInstructions"] %></p>
+
+<p><%= link_to "Back to Search", meals_path %></p>
