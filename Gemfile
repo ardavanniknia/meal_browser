@@ -53,7 +53,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-gem 'bootstrap', '~> 4.5'
+gem 'bootstrap', '~> 5.3'
 
 gem "httparty", "~> 0.23.1"
 
